@@ -60,6 +60,23 @@ public class FXMLController {
 
     @FXML
     void doCreaGrafo(ActionEvent event) {
+    	txtResult.clear();
+    	double n=-1;
+    	try {
+			n=Double.parseDouble(txtN.getText());
+		} catch (Exception e) {
+			txtResult.setText("Inserire un valore di N\n");
+			return;
+		}
+    	if(n<=0.0) {
+    		txtResult.setText("Inserire un valore maggiore di zero\n");
+    		return;
+    	}
+    	model.creaGrafo(n);
+    	
+    	txtResult.appendText("Grafo creato!\n");
+    	txtResult.appendText("# Vertici : " + this.model.nVertici() + "\n");
+    	txtResult.appendText("# Archi : " + this.model.nArchi() + "\n");
     	
     }
 

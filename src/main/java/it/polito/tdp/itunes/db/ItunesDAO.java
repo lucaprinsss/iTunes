@@ -138,6 +138,58 @@ public class ItunesDAO {
 		}
 		return result;
 	}
+
+	public List<Album> getAlbumMaggioriN(double n) {
+		final String sql = "SELECT a.AlbumId, a.Title "
+				+ "FROM track t, album a "
+				+ "WHERE t.AlbumId=a.AlbumId "
+				+ "GROUP BY AlbumId "
+				+ "HAVING SUM(t.UnitPrice)>? ";
+		List<Album> result = new LinkedList<>();
+		try {
+			Connection conn = DBConnect.getConnection();
+			PreparedStatement st = conn.prepareStatement(sql);
+			st.setDouble(1, n);
+			ResultSet res = st.executeQuery();
+			while (res.next()) {
+				result.add(new Album(res.getInt("a.AlbumId"), res.getString("a.Title")));
+			}
+			conn.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+			throw new RuntimeException("SQL Error");
+		}
+		return result;
+	}
+
+	public double getPeso(Integer albumId1, Integer albumId2) {
+		final String sql = "SELECT SUM(t.UnitPrice) AS costo "
+				+ "FROM track t "
+				+ "WHERE t.AlbumId=? "
+				+ "GROUP BY AlbumId ";
+		Double costo1;
+		Double costo2;
+		try {
+			Connection conn = DBConnect.getConnection();
+			PreparedStatement st = conn.prepareStatement(sql);
+			st.setDouble(1, albumId1);
+			ResultSet res = st.executeQuery();
+			res.next();
+			costo1=res.getDouble("costo");
+			
+			PreparedStatement st2 = conn.prepareStatement(sql);
+			st2.setDouble(1, albumId2);
+			ResultSet res2 = st2.executeQuery();
+			res2.next();
+			costo2=res2.getDouble("costo");
+			
+			conn.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+			throw new RuntimeException("SQL Error");
+		}
+		return Math.abs(costo1-costo2);
+	}
 	
 	
 }

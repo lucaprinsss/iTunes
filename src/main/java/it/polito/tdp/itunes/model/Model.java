@@ -1,6 +1,52 @@
 package it.polito.tdp.itunes.model;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.jgrapht.Graph;
+import org.jgrapht.Graphs;
+import org.jgrapht.graph.DefaultWeightedEdge;
+import org.jgrapht.graph.SimpleWeightedGraph;
+
+import it.polito.tdp.itunes.db.ItunesDAO;
 
 public class Model {
+	
+	ItunesDAO dao;
+	Graph<Album,DefaultWeightedEdge> grafo;
+	Map<Integer, Album> idAlbumMap;
+	
+	public Model() {
+		dao=new ItunesDAO();
+		idAlbumMap=new HashMap<>();
+		for(Album a:dao.getAllAlbums()) {
+			idAlbumMap.put(a.getAlbumId(), a);
+		}
+	}
+
+	public void creaGrafo(double n) {
+		grafo=new SimpleWeightedGraph<>(DefaultWeightedEdge.class);
+		List<Album> listaAlbum=new ArrayList<>(dao.getAlbumMaggioriN(n));
+		Graphs.addAllVertices(this.grafo, listaAlbum);
+		
+		for(Album a1:this.grafo.vertexSet()) {
+			for(Album a2:this.grafo.vertexSet()) {
+				double peso=dao.getPeso(a1.getAlbumId(),a2.getAlbumId());
+				if(peso>0) {
+					Graphs.addEdge(this.grafo, a1, a2, peso);
+				}
+			}
+		}
+	}
+	
+	public int nVertici() {
+		return this.grafo.vertexSet().size();
+	}
+	
+	public int nArchi() {
+		return this.grafo.edgeSet().size();
+	}
 	
 }
