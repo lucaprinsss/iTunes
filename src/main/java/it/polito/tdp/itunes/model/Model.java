@@ -18,6 +18,8 @@ public class Model {
 	ItunesDAO dao;
 	Graph<Album,DefaultWeightedEdge> grafo;
 	Map<Integer, Album> idAlbumMap;
+	List<Album> percorso;
+	int NMax;
 	
 	public Model() {
 		dao=new ItunesDAO();
@@ -58,6 +60,8 @@ public class Model {
 	}
 	
 	public void calcolaPercorso(Album a1, Album a2, double x) {
+		percorso=new ArrayList<>();
+		NMax=-1;
 		List<AlbumBilancio> listaAlbumBilancio=new ArrayList<>();
 		for(Album a:this.grafo.vertexSet()) {
 			double somma=0;
@@ -67,8 +71,28 @@ public class Model {
 			AlbumBilancio albumBil=new AlbumBilancio(a, media);
 			listaAlbumBilancio.add(albumBil);
 		}
+		List<Album> candidati=new ArrayList<>();
+		for(AlbumBilancio ab:listaAlbumBilancio) {
+			if(ab.getBilancio()>x) {
+				candidati.add(ab.getAlbum());
+			}
+		}
+		List<Album> parziale=new ArrayList<>();
+		parziale.add(a1);
+		ricorsione(parziale,candidati);
+		
 	}	
 	
+	
+	
+	private void ricorsione(List<Album> parziale, List<Album> candidati) {
+		if(candidati.size()==0) {   //condizione terminazione
+			return;
+		}
+		
+		
+	}
+
 	public int nVertici() {
 		return this.grafo.vertexSet().size();
 	}
