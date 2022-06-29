@@ -81,6 +81,7 @@ public class Model {
 		parziale.add(a1);
 		ricorsione(parziale,candidati,a2);
 		
+		
 	}	
 	
 	
@@ -97,9 +98,11 @@ public class Model {
 						percorso=new ArrayList<>(parziale);
 					}
 				}
+				ricorsione(parziale, candidati, a2);
+				parziale.remove(parziale.size()-1);
 			}
 		}
-		
+		return percorso;
 	}
 
 	public int nVertici() {
