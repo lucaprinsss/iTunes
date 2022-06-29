@@ -111,7 +111,7 @@ public class FXMLController {
     		txtResult.setText("Specificare secondo album\n");
     		return;
     	}
-    	model.calcolaPercorso(a1, a2, x);
+    	List<Album> percorso=new ArrayList<>(model.calcolaPercorso(a1, a2, x));
     }
 
     @FXML

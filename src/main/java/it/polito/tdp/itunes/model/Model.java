@@ -59,7 +59,7 @@ public class Model {
 		return risultato;
 	}
 	
-	public void calcolaPercorso(Album a1, Album a2, double x) {
+	public List<Album> calcolaPercorso(Album a1, Album a2, double x) {
 		percorso=new ArrayList<>();
 		NMax=-1;
 		List<AlbumBilancio> listaAlbumBilancio=new ArrayList<>();
@@ -81,7 +81,7 @@ public class Model {
 		parziale.add(a1);
 		ricorsione(parziale,candidati,a2);
 		
-		
+		return percorso;
 	}	
 	
 	
@@ -102,7 +102,7 @@ public class Model {
 				parziale.remove(parziale.size()-1);
 			}
 		}
-		return percorso;
+		
 	}
 
 	public int nVertici() {
