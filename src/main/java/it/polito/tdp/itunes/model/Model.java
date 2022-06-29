@@ -93,7 +93,9 @@ public class Model {
 			if(!parziale.contains(a)) {
 				parziale.add(a);
 				if(a.equals(a2)){
-					
+					if(parziale.size()>NMax) {
+						percorso=new ArrayList<>(parziale);
+					}
 				}
 			}
 		}
