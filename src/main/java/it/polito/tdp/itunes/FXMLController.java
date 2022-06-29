@@ -112,6 +112,9 @@ public class FXMLController {
     		return;
     	}
     	List<Album> percorso=new ArrayList<>(model.calcolaPercorso(a1, a2, x));
+    	for(Album a:percorso) {
+    		txtResult.appendText(a+"\n");
+    	}
     }
 
     @FXML
