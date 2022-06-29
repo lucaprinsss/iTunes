@@ -1,7 +1,6 @@
 package it.polito.tdp.itunes.model;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -50,13 +49,25 @@ public class Model {
 			for(DefaultWeightedEdge e:this.grafo.edgesOf(alb)) {
 				somma+=this.grafo.getEdgeWeight(e);
 			}
-			Double media=somma/(Graphs.neighborListOf(this.grafo, a).size());
+			Double media=somma/(Graphs.neighborListOf(this.grafo, alb).size());
 			AlbumBilancio albumBil=new AlbumBilancio(alb, media);
 			risultato.add(albumBil);
 		}
 		
 		return risultato;
 	}
+	
+	public void calcolaPercorso(Album a1, Album a2, double x) {
+		List<AlbumBilancio> listaAlbumBilancio=new ArrayList<>();
+		for(Album a:this.grafo.vertexSet()) {
+			double somma=0;
+			for(DefaultWeightedEdge e:this.grafo.edgesOf(a)) {
+				somma+=this.grafo.getEdgeWeight(e);				}
+			Double media=somma/(Graphs.neighborListOf(this.grafo, a).size());
+			AlbumBilancio albumBil=new AlbumBilancio(a, media);
+			listaAlbumBilancio.add(albumBil);
+		}
+	}	
 	
 	public int nVertici() {
 		return this.grafo.vertexSet().size();
@@ -72,11 +83,5 @@ public class Model {
 		return listaVertici;
 	}
 
-	public void calcolaPercorso(Album a1, Album a2, double x) {
-		
-		
-	}
-
-	
 	
 }
