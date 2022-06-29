@@ -72,6 +72,11 @@ public class Model {
 		return listaVertici;
 	}
 
+	public void calcolaPercorso(Album a1, Album a2, double x) {
+		
+		
+	}
+
 	
 	
 }

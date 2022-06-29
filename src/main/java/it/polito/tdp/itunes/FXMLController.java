@@ -43,7 +43,7 @@ public class FXMLController {
     private ComboBox<Album> cmbA1; // Value injected by FXMLLoader
 
     @FXML // fx:id="cmbA2"
-    private ComboBox<?> cmbA2; // Value injected by FXMLLoader
+    private ComboBox<Album> cmbA2; // Value injected by FXMLLoader
 
     @FXML // fx:id="txtN"
     private TextField txtN; // Value injected by FXMLLoader
@@ -77,7 +77,41 @@ public class FXMLController {
 
     @FXML
     void doCalcolaPercorso(ActionEvent event) {
-    	
+    	txtResult.clear();
+    	double x=-1;
+    	try {
+			x=Double.parseDouble(txtX.getText());
+		} catch (Exception e) {
+			txtResult.setText("Inserire un valore della soglia\n");
+			return;
+		}
+    	if(x<=0.0) {
+    		txtResult.setText("Inserire un peso maggiore di zero\n");
+    		return;
+    	}
+    	Album a1;
+    	try {
+    		a1=cmbA1.getValue();
+		} catch (Exception e) {
+			txtResult.setText("Specificare primo album\n");
+			return;
+		}
+    	if(a1==null) {
+    		txtResult.setText("Specificare primo album\n");
+    		return;
+    	}
+    	Album a2;
+    	try {
+    		a2=cmbA2.getValue();
+		} catch (Exception e) {
+			txtResult.setText("Specificare secondo album\n");
+			return;
+		}
+    	if(a2==null) {
+    		txtResult.setText("Specificare secondo album\n");
+    		return;
+    	}
+    	model.calcolaPercorso(a1, a2, x);
     }
 
     @FXML
@@ -105,6 +139,9 @@ public class FXMLController {
     	cmbA1.getItems().clear();
     	for(Album a:listaVertici)
     		cmbA1.getItems().add(a);
+    	cmbA2.getItems().clear();
+    	for(Album a2:listaVertici)
+    		cmbA2.getItems().add(a2);
     }
 
     @FXML // This method is called by the FXMLLoader when initialization is complete
