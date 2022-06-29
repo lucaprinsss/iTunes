@@ -5,7 +5,12 @@
 package it.polito.tdp.itunes;
 
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.ResourceBundle;
+
+import it.polito.tdp.itunes.model.Album;
 import it.polito.tdp.itunes.model.Model;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -34,7 +39,7 @@ public class FXMLController {
     private Button btnPercorso; // Value injected by FXMLLoader
 
     @FXML // fx:id="cmbA1"
-    private ComboBox<?> cmbA1; // Value injected by FXMLLoader
+    private ComboBox<Album> cmbA1; // Value injected by FXMLLoader
 
     @FXML // fx:id="cmbA2"
     private ComboBox<?> cmbA2; // Value injected by FXMLLoader
@@ -78,6 +83,11 @@ public class FXMLController {
     	txtResult.appendText("# Vertici : " + this.model.nVertici() + "\n");
     	txtResult.appendText("# Archi : " + this.model.nArchi() + "\n");
     	
+    	List<Album> listaVertici=new ArrayList<>(model.listaVertici());
+    	Collections.sort(listaVertici);
+    	cmbA1.getItems().clear();
+    	for(Album a:listaVertici)
+    		cmbA1.getItems().add(a);
     }
 
     @FXML // This method is called by the FXMLLoader when initialization is complete

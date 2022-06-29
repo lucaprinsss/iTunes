@@ -1,6 +1,8 @@
 package it.polito.tdp.itunes.model;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -47,6 +49,12 @@ public class Model {
 	
 	public int nArchi() {
 		return this.grafo.edgeSet().size();
+	}
+
+	public List<Album> listaVertici() {
+		List<Album> listaVertici=new ArrayList<Album>(this.grafo.vertexSet());
+		Collections.sort(listaVertici);
+		return listaVertici;
 	}
 	
 }
