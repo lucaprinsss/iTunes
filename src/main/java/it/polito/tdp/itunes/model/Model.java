@@ -79,17 +79,24 @@ public class Model {
 		}
 		List<Album> parziale=new ArrayList<>();
 		parziale.add(a1);
-		ricorsione(parziale,candidati);
+		ricorsione(parziale,candidati,a2);
 		
 	}	
 	
 	
 	
-	private void ricorsione(List<Album> parziale, List<Album> candidati) {
+	private void ricorsione(List<Album> parziale, List<Album> candidati, Album a2) {
 		if(candidati.size()==0) {   //condizione terminazione
 			return;
 		}
-		
+		for(Album a:candidati) {
+			if(!parziale.contains(a)) {
+				parziale.add(a);
+				if(a.equals(a2)){
+					
+				}
+			}
+		}
 		
 	}
 
