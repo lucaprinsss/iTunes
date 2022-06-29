@@ -43,6 +43,21 @@ public class Model {
 		}
 	}
 	
+	public List<AlbumBilancio> calcolaAdiacenze(Album a) {
+		List<AlbumBilancio> risultato=new ArrayList<>();
+		for(Album alb:Graphs.neighborListOf(this.grafo, a)) {
+			double somma=0;
+			for(DefaultWeightedEdge e:this.grafo.edgesOf(alb)) {
+				somma+=this.grafo.getEdgeWeight(e);
+			}
+			Double media=somma/(Graphs.neighborListOf(this.grafo, a).size());
+			AlbumBilancio albumBil=new AlbumBilancio(alb, media);
+			risultato.add(albumBil);
+		}
+		
+		return risultato;
+	}
+	
 	public int nVertici() {
 		return this.grafo.vertexSet().size();
 	}
@@ -56,5 +71,7 @@ public class Model {
 		Collections.sort(listaVertici);
 		return listaVertici;
 	}
+
+	
 	
 }

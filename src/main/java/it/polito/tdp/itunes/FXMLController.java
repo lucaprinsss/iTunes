@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import it.polito.tdp.itunes.model.Album;
+import it.polito.tdp.itunes.model.AlbumBilancio;
 import it.polito.tdp.itunes.model.Model;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -55,7 +56,23 @@ public class FXMLController {
 
     @FXML
     void doCalcolaAdiacenze(ActionEvent event) {
-    	
+    	txtResult.clear();
+    	Album a;
+    	try {
+    		a=cmbA1.getValue();
+		} catch (Exception e) {
+			txtResult.setText("Specificare un album\n");
+			return;
+		}
+    	if(a==null) {
+    		txtResult.setText("Specificare un album\n");
+    		return;
+    	}
+    	List<AlbumBilancio> listaAlbumBilancio=new ArrayList<>(model.calcolaAdiacenze(a));
+    	Collections.sort(listaAlbumBilancio);
+    	for(AlbumBilancio ab:listaAlbumBilancio) {
+    		txtResult.appendText(ab.toString()+"\n");
+    	}
     }
 
     @FXML
